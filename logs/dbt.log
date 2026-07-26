@@ -1,0 +1,98 @@
+[0m22:04:56.749723 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1817c88440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1819c94a50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a18167c7890>]}
+
+
+============================== 22:04:56.752688 | bfc4abb8-163a-4963-9a7a-70f78417722d ==============================
+[0m22:04:56.752688 [info ] [MainThread]: Running with dbt=1.12.0
+[0m22:04:56.753154 [debug] [MainThread]: running dbt with arguments {'log_cache_events': 'False', 'log_path': 'logs', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'profiles_dir': '/home/hmahri/.dbt', 'debug': 'False', 'log_format': 'default', 'introspect': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'printer_width': '80', 'fail_fast': 'False', 'no_print': 'None', 'send_anonymous_usage_stats': 'True', 'target_path': 'None', 'version_check': 'True', 'hints_enabled': 'True', 'empty': 'None', 'use_colors': 'True', 'cache_selected_only': 'False', 'indirect_selection': 'eager', 'invocation_command': 'dbt init dbt_project', 'use_experimental_parser': 'False', 'write_json': 'True', 'maximum_seed_size_mib': '1'}
+[0m22:04:56.759379 [info ] [MainThread]: Creating dbt configuration folder at /home/hmahri/.dbt
+[0m22:04:56.762587 [info ] [MainThread]: A project called dbt_project already exists here.
+[0m22:04:56.764216 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 0.07766345, "process_in_blocks": "11864", "process_kernel_time": 0.083924, "process_mem_max_rss": "121084", "process_out_blocks": "8", "process_user_time": 1.051056}
+[0m22:04:56.764680 [debug] [MainThread]: Command `dbt init` succeeded at 22:04:56.764588 after 0.08 seconds
+[0m22:04:56.765022 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1816a01f30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a18166885f0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7a1816816360>]}
+[0m22:04:56.765582 [debug] [MainThread]: Flushing usage events
+[0m22:04:57.214673 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m22:07:09.776588 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73416bc8c440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73416dc98a50>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x73416a7cb890>]}
+
+
+============================== 22:07:09.779457 | 73fd5277-4bcf-4e7d-8d5e-4f6ee4b9cc60 ==============================
+[0m22:07:09.779457 [info ] [MainThread]: Running with dbt=1.12.0
+[0m22:07:09.780040 [debug] [MainThread]: running dbt with arguments {'write_json': 'True', 'introspect': 'True', 'invocation_command': 'dbt init dbt_project', 'target_path': 'None', 'use_experimental_parser': 'False', 'use_colors': 'True', 'fail_fast': 'False', 'send_anonymous_usage_stats': 'True', 'profiles_dir': '/home/hmahri/.dbt', 'version_check': 'True', 'log_cache_events': 'False', 'indirect_selection': 'eager', 'empty': 'None', 'cache_selected_only': 'False', 'debug': 'False', 'maximum_seed_size_mib': '1', 'hints_enabled': 'True', 'static_parser': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'no_print': 'None', 'printer_width': '80', 'warn_error': 'None', 'partial_parse': 'True', 'quiet': 'False', 'log_format': 'default', 'log_path': 'logs'}
+[0m22:07:09.787722 [debug] [MainThread]: Starter project path: /home/hmahri/weather-energy-tracker/venv/lib/python3.14/site-packages/dbt/include/starter_project
+[0m22:07:09.794300 [info ] [MainThread]: Setting up your profile.
+[0m22:08:58.951707 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ac7b2980440>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ac7b4990910>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ac7b14bf890>]}
+
+
+============================== 22:08:58.954006 | 429ca6d3-0e71-4b74-8d55-13e740a9c9e5 ==============================
+[0m22:08:58.954006 [info ] [MainThread]: Running with dbt=1.12.0
+[0m22:08:58.954458 [debug] [MainThread]: running dbt with arguments {'debug': 'False', 'warn_error': 'None', 'fail_fast': 'False', 'log_format': 'default', 'use_experimental_parser': 'False', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'profiles_dir': '/home/hmahri/.dbt', 'write_json': 'True', 'introspect': 'True', 'hints_enabled': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'empty': 'None', 'partial_parse': 'True', 'maximum_seed_size_mib': '1', 'version_check': 'True', 'log_path': 'logs', 'static_parser': 'True', 'invocation_command': 'dbt init dbt_project', 'indirect_selection': 'eager', 'no_print': 'None', 'target_path': 'None', 'use_colors': 'True', 'quiet': 'False', 'cache_selected_only': 'False', 'printer_width': '80'}
+[0m22:08:58.961236 [debug] [MainThread]: Starter project path: /home/hmahri/weather-energy-tracker/venv/lib/python3.14/site-packages/dbt/include/starter_project
+[0m22:08:58.964790 [info ] [MainThread]: Setting up your profile.
+[0m22:10:34.384474 [info ] [MainThread]: Profile dbt_project written to /home/hmahri/.dbt/profiles.yml using target's profile_template.yml and your supplied values.
+[0m22:10:34.385671 [info ] [MainThread]: Running dbt debug to validate the project...
+[0m22:10:34.386249 [info ] [MainThread]: dbt version: 1.12.0
+[0m22:10:34.386612 [info ] [MainThread]: python version: 3.14.4
+[0m22:10:34.386918 [info ] [MainThread]: python path: /home/hmahri/weather-energy-tracker/venv/bin/python3
+[0m22:10:34.387209 [info ] [MainThread]: os info: Linux-6.18.33.2-microsoft-standard-WSL2-x86_64-with-glibc2.43
+[0m22:10:34.416886 [info ] [MainThread]: Using profiles dir at /home/hmahri/.dbt
+[0m22:10:34.417267 [info ] [MainThread]: Using profiles.yml file at /home/hmahri/.dbt/profiles.yml
+[0m22:10:34.417550 [info ] [MainThread]: Using dbt_project.yml file at /home/hmahri/weather-energy-tracker/dbt_project/dbt_project.yml
+[0m22:10:34.417953 [info ] [MainThread]: adapter type: postgres
+[0m22:10:34.418226 [info ] [MainThread]: adapter version: 1.11.0
+[0m22:10:34.507617 [info ] [MainThread]: Configuration:
+[0m22:10:34.508061 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m22:10:34.508347 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m22:10:34.508682 [info ] [MainThread]: Required dependencies:
+[0m22:10:34.509192 [debug] [MainThread]: Executing "git --help"
+[0m22:10:34.510818 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Set `HEAD` or the index to a known state\n   switch     Switch branches\n   tag        Create, list, delete or verify tags\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m22:10:34.511189 [debug] [MainThread]: STDERR: "b''"
+[0m22:10:34.511437 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m22:10:34.511756 [info ] [MainThread]: Connection:
+[0m22:10:34.512038 [info ] [MainThread]:   host: localhost
+[0m22:10:34.512303 [info ] [MainThread]:   port: 5432
+[0m22:10:34.512577 [info ] [MainThread]:   user: weather_user
+[0m22:10:34.512836 [info ] [MainThread]:   database: weather_db
+[0m22:10:34.513124 [info ] [MainThread]:   schema: public
+[0m22:10:34.513386 [info ] [MainThread]:   connect_timeout: 10
+[0m22:10:34.513651 [info ] [MainThread]:   role: None
+[0m22:10:34.513912 [info ] [MainThread]:   search_path: None
+[0m22:10:34.514167 [info ] [MainThread]:   keepalives_idle: 0
+[0m22:10:34.514424 [info ] [MainThread]:   sslmode: None
+[0m22:10:34.514696 [info ] [MainThread]:   sslcert: None
+[0m22:10:34.514955 [info ] [MainThread]:   sslkey: None
+[0m22:10:34.515212 [info ] [MainThread]:   sslrootcert: None
+[0m22:10:34.515486 [info ] [MainThread]:   application_name: dbt
+[0m22:10:34.515764 [info ] [MainThread]:   autocommit: False
+[0m22:10:34.516067 [info ] [MainThread]:   retries: 1
+[0m22:10:34.516495 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m22:10:34.557761 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m22:10:34.594494 [debug] [MainThread]: Using postgres connection "debug"
+[0m22:10:34.594869 [debug] [MainThread]: On debug: select 1 as id
+[0m22:10:34.595120 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m22:10:34.608686 [debug] [MainThread]: SQL status: SELECT 1 in 0.013 seconds
+[0m22:10:34.609506 [debug] [MainThread]: On debug: Close
+[0m22:10:34.609815 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m22:10:34.610108 [info ] [MainThread]: [32mAll checks passed![0m
+[0m22:10:34.610419 [info ] [MainThread]: Your new dbt project "dbt_project" was created!
+Initialized new project in /home/hmahri/weather-energy-tracker/dbt_project/dbt_project
+
+For more information on how to configure the profiles.yml file,
+please consult the dbt documentation here:
+
+  https://docs.getdbt.com/docs/configure-your-profile
+
+One more thing:
+
+Need help? Don't hesitate to reach out to us via GitHub issues or on Slack:
+
+  https://community.getdbt.com/
+
+Happy modeling!
+
+[0m22:10:34.611162 [debug] [MainThread]: Resource report: {"command_name": "init", "command_success": true, "command_wall_clock_time": 95.72766, "process_in_blocks": "104", "process_kernel_time": 0.093009, "process_mem_max_rss": "137660", "process_out_blocks": "88", "process_user_time": 1.294042}
+[0m22:10:34.611528 [debug] [MainThread]: Command `dbt init` succeeded at 22:10:34.611444 after 95.73 seconds
+[0m22:10:34.611790 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m22:10:34.612066 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ac7b16f9f30>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ac7b0527770>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x7ac7b13d3f00>]}
+[0m22:10:34.612381 [debug] [MainThread]: Flushing usage events
+[0m22:10:35.056268 [debug] [MainThread]: An error was encountered while trying to flush usage events

@@ -1,0 +1,19 @@
+version: 2
+
+models:
+  - name: fct_weather_daily
+    description: "Table de faits journalière — une ligne par jour et par localisation, prête pour BI"
+    columns:
+      - name: weather_day_key
+        description: "Clé primaire (surrogate key sur location + date)"
+        tests:
+          - unique
+          - not_null
+      - name: observation_date
+        tests:
+          - not_null
+      - name: temperature_category
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['chaud', 'froid', 'tempéré']
