@@ -71,6 +71,7 @@ services:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-metadata-db/airflow
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__SECRET_KEY: "7fbfe56a6de38e1869c5b82013cdca02"
       DB_HOST: weather_postgres
       DB_PORT: 5432
       DB_NAME: weather_db
@@ -99,6 +100,7 @@ services:
       AIRFLOW__CORE__EXECUTOR: LocalExecutor
       AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-metadata-db/airflow
       AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__WEBSERVER__SECRET_KEY: "7fbfe56a6de38e1869c5b82013cdca02"
       DB_HOST: weather_postgres
       DB_PORT: 5432
       DB_NAME: weather_db

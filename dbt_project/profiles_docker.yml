@@ -1,4 +1,4 @@
-weather_energy_tracker:
+dbt_project:
   target: dev
   outputs:
     dev:
