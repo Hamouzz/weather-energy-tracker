@@ -1,0 +1,12 @@
+weather_energy_tracker:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: weather_postgres
+      port: 5432
+      user: weather_user
+      pass: weather_pass
+      dbname: weather_db
+      schema: public
+      threads: 4
