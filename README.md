@@ -48,7 +48,7 @@ Le tout orchestré par **Apache Airflow**, exécuté toutes les heures, avec ret
 ### Installation
 
 ```bash
-git clone <url-du-repo>
+git clone https://github.com/Hamouzz/weather-energy-tracker.git
 cd weather-energy-tracker
 
 # Prépare les permissions des volumes partagés Docker
