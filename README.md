@@ -2,7 +2,7 @@
 
 Pipeline de données automatisé qui croise météo et consommation électrique régionale pour analyser leur corrélation — de l'ingestion API à la restitution BI.
 
-![Airflow DAG](docs/screenshots/airflow_dag.png)
+![Airflow DAG](docs/screenshots/graph_Airflow.png)
 
 ## 🎯 Le projet
 
@@ -14,7 +14,7 @@ Ce pipeline ingère quotidiennement des données météo (Open-Meteo) et énergi
 
 Le tout orchestré par **Apache Airflow**, exécuté toutes les heures, avec retries automatiques et alerting sur échec.
 
-![Pipeline DAG](docs/screenshots/dag_graph.png)
+![Pipeline DAG](docs/screenshots/dashboard_Streamlit_onglet_Vue_d_ensemble.png)
 
 ## 🛠️ Stack technique
 
@@ -31,13 +31,13 @@ Le tout orchestré par **Apache Airflow**, exécuté toutes les heures, avec ret
 
 18 tests dbt (`not_null`, `unique`, `accepted_values`) garantissent la qualité des données à chaque étape.
 
-![Lignage dbt](docs/screenshots/dbt_lineage.png)
+![Lignage dbt](docs/screenshots/lineage_graph.png)
 
 ## 📈 Dashboard
 
 4 onglets : vue d'ensemble météo, précipitations, corrélation énergie/météo, export des données brutes.
 
-![Dashboard](docs/screenshots/dashboard_energy.png)
+![Dashboard](docs/screenshots/graph_temp_conso.png)
 
 ## 🚀 Lancer le projet
 
