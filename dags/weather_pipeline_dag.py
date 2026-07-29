@@ -70,6 +70,16 @@ with DAG(
         bash_command="python /opt/airflow/extract/load_to_postgres.py",
     )
 
+    extract_energy = BashOperator(
+        task_id="extract_energy_data",
+        bash_command="python3 /opt/airflow/extract/extract_energy.py",
+    )
+
+    load_energy = BashOperator(
+        task_id="load_energy_data",
+        bash_command="python3 /opt/airflow/extract/load_energy_to_postgres.py",
+    )
+
     dbt_run = BashOperator(
         task_id="run_dbt_transformations",
         bash_command=f"cd {DBT_PROJECT_DIR} && dbt run",
@@ -80,4 +90,7 @@ with DAG(
         bash_command=f"cd {DBT_PROJECT_DIR} && dbt test",
     )
 
-    check_api >> extract_weather >> load_weather >> dbt_run >> dbt_test
+    check_api >> extract_weather >> load_weather
+    check_api >> extract_energy >> load_energy
+
+    [load_weather, load_energy] >> dbt_run >> dbt_test

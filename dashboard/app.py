@@ -7,7 +7,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-from db import load_daily_weather, get_available_locations, get_last_refresh
+from db import load_daily_weather, get_available_locations, get_last_refresh, load_daily_weather_energy
 
 # --- Configuration de la page ---
 st.set_page_config(
@@ -79,8 +79,9 @@ with col4:
 st.divider()
 
 # --- Onglets ---
-tab_overview, tab_precip, tab_details = st.tabs(["📈 Vue d'ensemble", "🌧️ Précipitations", "🗂️ Données détaillées"])
-
+tab_overview, tab_precip, tab_energy, tab_details = st.tabs(
+    ["📈 Vue d'ensemble", "🌧️ Précipitations", "⚡ Énergie", "🗂️ Données détaillées"]
+)
 with tab_overview:
     st.subheader("Évolution des températures")
 
@@ -130,6 +131,74 @@ with tab_precip:
         labels={"avg_humidity_pct": "Humidité moyenne (%)", "total_precipitation_mm": "Précipitations (mm)"},
     )
     st.plotly_chart(fig_hum, use_container_width=True)
+
+with tab_energy:
+    st.subheader("Consommation électrique vs température")
+
+    df_energy = load_daily_weather_energy(
+        locations=selected_locations if selected_locations else None,
+        date_start=date_start,
+        date_end=date_end,
+    )
+
+    if df_energy.empty or df_energy["avg_consumption_mw"].isna().all():
+        st.info("Pas encore de données énergie disponibles pour cette période. Relance le pipeline Airflow pour en générer.")
+    else:
+        df_energy["observation_date"] = pd.to_datetime(df_energy["observation_date"])
+
+        col1, col2, col3 = st.columns(3)
+        with col1:
+            st.metric("Consommation moyenne", f"{df_energy['avg_consumption_mw'].mean():,.0f} MW")
+        with col2:
+            st.metric("Pic de consommation", f"{df_energy['peak_consumption_mw'].max():,.0f} MW")
+        with col3:
+            st.metric("Part renouvelable moyenne", f"{df_energy['renewable_share_pct'].mean():.1f} %")
+
+        # Double axe : température vs consommation
+        fig_combo = go.Figure()
+        fig_combo.add_trace(go.Scatter(
+            x=df_energy["observation_date"], y=df_energy["avg_temperature_c"],
+            name="Température moyenne (°C)", yaxis="y1", mode="lines+markers",
+        ))
+        fig_combo.add_trace(go.Scatter(
+            x=df_energy["observation_date"], y=df_energy["avg_consumption_mw"],
+            name="Consommation moyenne (MW)", yaxis="y2", mode="lines+markers",
+        ))
+        fig_combo.update_layout(
+            xaxis_title="Date",
+            yaxis=dict(title="Température (°C)"),
+            yaxis2=dict(title="Consommation (MW)", overlaying="y", side="right"),
+            hovermode="x unified", height=450,
+            legend=dict(orientation="h", yanchor="bottom", y=1.02),
+        )
+        st.plotly_chart(fig_combo, use_container_width=True)
+
+        st.subheader("Mix de production électrique (MW)")
+        fig_mix = px.area(
+            df_energy, x="observation_date",
+            y=["avg_nuclear_mw", "avg_wind_mw", "avg_solar_mw", "avg_hydro_mw"],
+            labels={"value": "Puissance moyenne (MW)", "observation_date": "Date", "variable": "Source"},
+        )
+        fig_mix.for_each_trace(lambda t: t.update(name={
+            "avg_nuclear_mw": "Nucléaire",
+            "avg_wind_mw": "Éolien",
+            "avg_solar_mw": "Solaire",
+            "avg_hydro_mw": "Hydraulique",
+        }.get(t.name, t.name)))
+        st.plotly_chart(fig_mix, use_container_width=True)
+
+        st.subheader("Corrélation température / consommation")
+        fig_scatter = px.scatter(
+            df_energy, x="avg_temperature_c", y="avg_consumption_mw",
+            color="renewable_share_pct", hover_data=["observation_date"],
+            labels={
+                "avg_temperature_c": "Température moyenne (°C)",
+                "avg_consumption_mw": "Consommation moyenne (MW)",
+                "renewable_share_pct": "Part renouvelable (%)",
+            },
+            color_continuous_scale="Greens",
+        )
+        st.plotly_chart(fig_scatter, use_container_width=True)
 
 with tab_details:
     st.subheader("Table de faits journalière (fct_weather_daily)")

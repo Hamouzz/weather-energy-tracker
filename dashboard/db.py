@@ -61,3 +61,25 @@ def get_last_refresh() -> str:
         df = pd.read_sql("SELECT MAX(loaded_at) as last_loaded FROM raw_weather", conn)
     val = df["last_loaded"].iloc[0]
     return val.strftime("%d/%m/%Y %H:%M") if val is not None else "Inconnu"
+
+def load_daily_weather_energy(locations=None, date_start=None, date_end=None) -> pd.DataFrame:
+    """Charge le mart combiné météo/énergie, avec filtres optionnels."""
+    query = "SELECT * FROM fct_weather_energy_daily WHERE 1=1"
+    params = {}
+
+    if locations:
+        query += " AND location = ANY(%(locations)s)"
+        params["locations"] = locations
+    if date_start:
+        query += " AND observation_date >= %(date_start)s"
+        params["date_start"] = date_start
+    if date_end:
+        query += " AND observation_date <= %(date_end)s"
+        params["date_end"] = date_end
+
+    query += " ORDER BY observation_date ASC"
+
+    engine = get_engine()
+    with engine.connect() as conn:
+        df = pd.read_sql(query, conn, params=params)
+    return df

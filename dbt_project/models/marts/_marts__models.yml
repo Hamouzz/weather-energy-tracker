@@ -17,3 +17,13 @@ models:
           - accepted_values:
               arguments:
                 values: ['chaud', 'froid', 'tempéré']
+  - name: fct_weather_energy_daily
+    description: "Table de faits journalière croisant météo et énergie régionale — cœur analytique du projet"
+    columns:
+      - name: weather_energy_day_key
+        tests:
+          - unique
+          - not_null
+      - name: observation_date
+        tests:
+          - not_null

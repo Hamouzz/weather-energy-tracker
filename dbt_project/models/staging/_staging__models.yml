@@ -18,3 +18,16 @@ models:
       - name: location
         tests:
           - not_null
+  - name: stg_energy
+    description: "Une ligne par relevé quart-horaire de production/consommation électrique régionale"
+    columns:
+      - name: energy_record_id
+        description: "Clé unique générée (raw_id + timestamp observé)"
+        tests:
+          - unique
+          - not_null
+      - name: observed_at
+        tests:
+          - not_null
+      - name: consumption_mw
+        description: "Consommation électrique réalisée, en MW"
